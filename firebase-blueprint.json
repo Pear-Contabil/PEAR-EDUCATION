@@ -1,0 +1,423 @@
+{
+  "entities": {
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Configurações comerciais globais da plataforma PEAR EDUCATION",
+      "type": "object",
+      "properties": {
+        "productName": { "type": "string", "maxLength": 100 },
+        "companyName": { "type": "string", "maxLength": 100 },
+        "monthlyPrice": { "type": "number" },
+        "trialDays": { "type": "number" },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "whatsappDisplay": { "type": "string", "maxLength": 30 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "cancellationPolicy": { "type": "string", "maxLength": 1500 },
+        "suspensionPolicy": { "type": "string", "maxLength": 1500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productName", "companyName", "monthlyPrice", "trialDays", "whatsappNumber"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil do usuário autenticado e vínculo multi-tenant",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "displayName": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["superadmin", "school_admin", "director", "vice_director", "coordinator", "secretary", "teacher", "financial", "librarian", "canteen", "gatehouse", "staff", "student", "guardian"] },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "linkedStudentIds": { "type": "array" },
+        "allowedModules": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Instituição de ensino cadastrada (tenant isolado)",
+      "type": "object",
+      "properties": {
+        "schoolCode": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 180 },
+        "tradeName": { "type": "string", "maxLength": 180 },
+        "corporateName": { "type": "string", "maxLength": 200 },
+        "cnpj": { "type": "string", "maxLength": 32 },
+        "stateRegistration": { "type": "string", "maxLength": 40 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 180 },
+        "website": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "cep": { "type": "string", "maxLength": 20 },
+        "city": { "type": "string", "maxLength": 120 },
+        "state": { "type": "string", "maxLength": 10 },
+        "directorName": { "type": "string", "maxLength": 160 },
+        "adminName": { "type": "string", "maxLength": 160 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "secondaryColor": { "type": "string", "maxLength": 20 },
+        "institutionType": { "type": "string", "maxLength": 80 },
+        "teachingStages": { "type": "array" },
+        "studentCountEstimate": { "type": "number" },
+        "academicYear": { "type": "string", "maxLength": 16 },
+        "gradingSystem": { "type": "string", "enum": ["numeric", "concept", "descriptive"] },
+        "minPassingGrade": { "type": "number" },
+        "minAttendancePct": { "type": "number" },
+        "subscriptionStatus": { "type": "string", "enum": ["TESTE ATIVO", "TESTE PRÓXIMO DO FIM", "TESTE ENCERRADO", "AGUARDANDO PAGAMENTO", "ASSINATURA ATIVA", "PAGAMENTO ATRASADO", "SUSPENSA", "CANCELADA"] },
+        "trialStartedAt": { "type": "string" },
+        "trialEndsAt": { "type": "string" },
+        "subscriptionActivatedAt": { "type": "string" },
+        "subscriptionDueAt": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "isSeedDemo": { "type": "boolean" },
+        "docCounter": { "type": "number" },
+        "enrollmentCounter": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["schoolCode", "name", "subscriptionStatus", "ownerUid", "archived"]
+    },
+    "PlatformPayment": {
+      "title": "PlatformPayment",
+      "description": "Cobranças e confirmações manuais de assinatura da PEAR BRASIL",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 180 },
+        "referenceMonth": { "type": "string", "maxLength": 30 },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 30 },
+        "confirmedAt": { "type": "string", "maxLength": 40 },
+        "confirmedByUid": { "type": "string", "maxLength": 128 },
+        "confirmedByEmail": { "type": "string", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["Pendente", "Aguardando comprovante", "Em análise", "Confirmado", "Recusado", "Vencido", "Estornado"] },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "receiptRef": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["schoolId", "schoolName", "referenceMonth", "amount", "status"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Chamados de suporte entre escolas e PEAR BRASIL",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 180 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorEmail": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Financeiro", "Secretaria", "Acadêmico", "Técnico", "Acesso", "Documentos", "Outros"] },
+        "subject": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "status": { "type": "string", "enum": ["Aberto", "Em atendimento", "Aguardando escola", "Resolvido", "Encerrado"] },
+        "priority": { "type": "string", "enum": ["Baixa", "Média", "Alta", "Urgente"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["schoolId", "schoolName", "authorUid", "category", "subject", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Trilha de auditoria de operações administrativas e acadêmicas",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "actorRole": { "type": "string", "maxLength": 60 },
+        "action": { "type": "string", "maxLength": 120 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["actorUid", "action", "entityType"]
+    },
+    "SchoolRecord": {
+      "title": "SchoolRecord",
+      "description": "Registro operacional isolado no subdiretório da escola",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "name": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["schoolId"]
+    },
+    "PlatformMeeting": {
+      "title": "PlatformMeeting",
+      "description": "Solicitações e agendamentos de reunião entre PEAR BRASIL e escolas",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 240 },
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 10 },
+        "channel": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["Solicitada", "Confirmada", "Reagendada", "Realizada", "Cancelada"] }
+      },
+      "required": ["schoolId", "subject", "status"]
+    },
+    "PlatformAdminMember": {
+      "title": "PlatformAdminMember",
+      "description": "Equipe administrativa central da PEAR BRASIL",
+      "type": "object",
+      "properties": {
+        "authUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 180 },
+        "roleTitle": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] }
+      },
+      "required": ["fullName", "email", "status"]
+    },
+    "PlatformDocument": {
+      "title": "PlatformDocument",
+      "description": "Documentos institucionais emitidos pelo painel central PEAR. EDUCATION",
+      "type": "object",
+      "properties": {
+        "docNumber": { "type": "string", "maxLength": 60 },
+        "templateTitle": { "type": "string", "maxLength": 200 },
+        "recipientName": { "type": "string", "maxLength": 200 },
+        "bodyText": { "type": "string", "maxLength": 20000 }
+      },
+      "required": ["templateTitle", "recipientName", "bodyText"]
+    }
+  },
+  "firestore": {
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Configurações comerciais globais da PEAR EDUCATION"
+    },
+    "/superadmins/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registro confiável de superadministradores da PEAR BRASIL"
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis de usuário e permissões multi-tenant"
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Instituições cadastradas (tenants isolados)"
+    },
+    "/platform_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PlatformPayment" },
+      "description": "Pagamentos e cobranças das assinaturas PEAR EDUCATION"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Chamados de suporte entre escolas e PEAR BRASIL"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Trilha de auditoria append-only"
+    },
+    "/platform_meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/PlatformMeeting" },
+      "description": "Reuniões solicitadas entre PEAR BRASIL e instituições"
+    },
+    "/platform_admins/{adminId}": {
+      "schema": { "$ref": "#/entities/PlatformAdminMember" },
+      "description": "Equipe administrativa central PEAR BRASIL"
+    },
+    "/platform_documents/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformDocument" },
+      "description": "Documentos emitidos pelo gerador central PEAR. EDUCATION"
+    },
+    "/schools/{schoolId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Cadastro de alunos da escola"
+    },
+    "/schools/{schoolId}/student_health/{studentId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Dados sensíveis de saúde LGPD (acesso restrito)"
+    },
+    "/schools/{schoolId}/guardians/{guardianId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Responsáveis legais e financeiros"
+    },
+    "/schools/{schoolId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Professores e funcionários"
+    },
+    "/schools/{schoolId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Turmas"
+    },
+    "/schools/{schoolId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Disciplinas alinhadas à BNCC"
+    },
+    "/schools/{schoolId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Grade horária"
+    },
+    "/schools/{schoolId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Calendário letivo e eventos"
+    },
+    "/schools/{schoolId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Diário de classe e chamadas"
+    },
+    "/schools/{schoolId}/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Avaliações, notas e boletins"
+    },
+    "/schools/{schoolId}/transcripts/{transcriptId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Históricos escolares emitidos e rascunhos"
+    },
+    "/schools/{schoolId}/lesson_plans/{planId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Planejamento pedagógico e pareceres"
+    },
+    "/schools/{schoolId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Documentos emitidos com papel timbrado"
+    },
+    "/schools/{schoolId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Financeiro escolar (mensalidades e contas)"
+    },
+    "/schools/{schoolId}/announcements/{annId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Comunicados escolares"
+    },
+    "/schools/{schoolId}/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "CRM e captação de alunos"
+    },
+    "/schools/{schoolId}/library_books/{bookId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Acervo da biblioteca"
+    },
+    "/schools/{schoolId}/library_loans/{loanId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Empréstimos e devoluções da biblioteca"
+    },
+    "/schools/{schoolId}/canteen_products/{productId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Produtos da cantina"
+    },
+    "/schools/{schoolId}/canteen_sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Vendas e PDV da cantina"
+    },
+    "/schools/{schoolId}/wallets/{walletId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Carteiras pré-pagas dos alunos"
+    },
+    "/schools/{schoolId}/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Extrato de movimentações da carteira digital"
+    },
+    "/schools/{schoolId}/visitors/{visitorId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Portaria e controle de visitantes"
+    },
+    "/schools/{schoolId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Notificações internas da escola"
+    },
+    "/schools/{schoolId}/consents/{consentId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Consentimentos LGPD"
+    },
+    "/schools/{schoolId}/question_bank/{questionId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Banco de questões e provas docentes"
+    },
+    "/schools/{schoolId}/virtual_materials/{materialId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Repositório de materiais AVA (PEAR STUDY)"
+    },
+    "/schools/{schoolId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Atividades online com prazo (PEAR TASKS)"
+    },
+    "/schools/{schoolId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Entregas e correções de atividades"
+    },
+    "/schools/{schoolId}/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Ocorrências, advertências, elogios e ciência"
+    },
+    "/schools/{schoolId}/soe_records/{recordId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Prontuário confidencial SOE / PEI / Psicopedagogia"
+    },
+    "/schools/{schoolId}/pickup_queue/{pickupId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Fila rápida de saída segura de alunos"
+    },
+    "/schools/{schoolId}/transport_routes/{routeId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Rotas e veículos do transporte escolar"
+    },
+    "/schools/{schoolId}/transport_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Check-in e check-out de embarque/desembarque"
+    },
+    "/schools/{schoolId}/inventory_items/{itemId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Almoxarifado, livros e uniformes"
+    },
+    "/schools/{schoolId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Inventário de patrimônio da escola"
+    },
+    "/schools/{schoolId}/maintenance_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Chamados internos de manutenção predial"
+    },
+    "/schools/{schoolId}/hr_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Ponto docente, horas-aula, janelas e substituições"
+    },
+    "/schools/{schoolId}/chat_conversations/{convId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Conversas e grupos do PEAR CHAT"
+    },
+    "/schools/{schoolId}/chat_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Mensagens em tempo real do PEAR CHAT"
+    },
+    "/schools/{schoolId}/chat_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Denúncias e moderação do PEAR CHAT"
+    },
+    "/schools/{schoolId}/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Publicações e conquistas do PEAR SOCIAL"
+    },
+    "/schools/{schoolId}/student_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Solicitações estudantis com protocolo (PEAR REQUESTS)"
+    },
+    "/schools/{schoolId}/institutional_docs/{docId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Documentos institucionais e confirmações de leitura"
+    },
+    "/schools/{schoolId}/access_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SchoolRecord" },
+      "description": "Registros de catraca, leitura de crachás com código de barras e ponto"
+    }
+  }
+}

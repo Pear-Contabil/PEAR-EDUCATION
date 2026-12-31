@@ -1,0 +1,6 @@
+{
+  "name": "PEAR EDUCATION",
+  "description": "Plataforma completa de gestão educacional multi-tenant da PEAR BRASIL com PEAR ADMIN, painel escolar, gerador supremo de documentos timbrados, histórico escolar, boletins, financeiro escolar, portais e módulos operacionais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

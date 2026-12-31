@@ -1,0 +1,1646 @@
+# PROMPT MASTER SUPREMO — PEAR EDUCATION
+## Plataforma completa de gestão educacional da PEAR BRASIL
+
+Desenvolva um sistema SaaS educacional completo, profissional, moderno, escalável e funcional chamado **PEAR EDUCATION**, pertencente à empresa PEAR BRASIL.
+
+Não desenvolva apenas uma landing page, um dashboard demonstrativo ou um protótipo estático. Desenvolva uma plataforma real, com frontend, backend, banco de dados, autenticação, permissões, armazenamento de documentos, funcionalidades operacionais e arquitetura preparada para comercialização.
+
+O projeto deve ter acabamento visual de software empresarial premium, com experiência de utilização simples, organizada e intuitiva.
+
+---
+
+# 1. IDENTIDADE DO PRODUTO
+
+Nome: PEAR EDUCATION
+
+Empresa responsável: PEAR BRASIL.
+
+Categoria: Software de gestão educacional.
+
+Modelo comercial: SaaS por assinatura.
+
+Público:
+- Escolas particulares.
+- Escolas públicas.
+- Instituições de ensino infantil.
+- Ensino fundamental.
+- Ensino médio.
+- Cursos profissionalizantes.
+- Centros educacionais.
+- Redes de ensino.
+- Instituições de educação complementar.
+
+O sistema deve funcionar para instituições de diferentes tamanhos.
+
+## Identidade visual
+
+Desenvolver uma identidade visual premium, combinando:
+
+- Azul-marinho.
+- Branco.
+- Prata.
+- Cinza.
+- Detalhes em azul.
+- Modo escuro e claro.
+
+Utilizar uma linguagem visual empresarial, elegante e contemporânea.
+
+Características:
+- Menu lateral organizado.
+- Ícones modernos.
+- Cards com cantos arredondados.
+- Gráficos profissionais.
+- Tabelas com filtros.
+- Animações discretas.
+- Transições suaves.
+- Tipografia moderna.
+- Layout responsivo.
+- Excelente experiência em computadores, tablets e celulares.
+
+Não utilizar aparência infantilizada.
+
+O PEAR EDUCATION é um produto empresarial, não um simples aplicativo escolar.
+
+---
+
+# 2. ARQUITETURA GERAL
+
+Construir três ambientes independentes e integrados:
+
+1. PEAR ADMIN.
+2. PAINEL DA ESCOLA.
+3. PORTAL DO ALUNO E RESPONSÁVEL.
+
+Cada escola cadastrada deve possuir seu próprio ambiente.
+
+A arquitetura deve ser multi-tenant, garantindo isolamento dos dados de cada instituição.
+
+Uma escola nunca poderá visualizar informações de outra escola.
+
+A PEAR BRASIL terá acesso administrativo centralizado, conforme as permissões de superadministrador.
+
+## Estrutura geral
+
+PEAR EDUCATION
+- PEAR ADMIN
+- Gestão de escolas
+- Gestão de assinaturas
+- Gestão financeira da plataforma
+- Secretaria escolar
+- Gestão acadêmica
+- Gestão pedagógica
+- Financeiro escolar
+- Comunicação
+- Biblioteca
+- Cantina
+- Portaria
+- Documentos
+- Relatórios
+- Portal do aluno
+- Portal dos responsáveis
+- Configurações
+
+---
+
+# 3. PEAR ADMIN — SUPERPAINEL DA PEAR BRASIL
+
+Criar um painel administrativo exclusivo da PEAR BRASIL.
+
+Esse painel será o centro de controle comercial, operacional e financeiro da plataforma.
+
+A interface deve ter aparência de um sistema corporativo de alto nível.
+
+## 3.1 Dashboard principal
+
+Exibir:
+
+- Total de escolas cadastradas.
+- Escolas em período experimental.
+- Escolas com assinaturas ativas.
+- Escolas inadimplentes.
+- Escolas suspensas.
+- Escolas canceladas.
+- Novas escolas cadastradas.
+- Receita mensal recorrente.
+- Receita anual estimada.
+- Total recebido.
+- Pagamentos pendentes.
+- Testes gratuitos próximos do vencimento.
+- Taxa de conversão de testes em assinaturas.
+- Histórico de crescimento.
+
+Criar gráficos de:
+
+- Receita mensal.
+- Novas escolas.
+- Assinaturas ativas.
+- Cancelamentos.
+- Conversão de testes gratuitos.
+- Evolução da receita.
+
+Todos os indicadores devem utilizar dados reais do banco de dados.
+
+Não apresentar números fictícios como se fossem resultados reais.
+
+## 3.2 Cadastro de escolas
+
+Criar módulo completo para cadastrar instituições.
+
+Campos:
+
+- Nome da escola.
+- Nome fantasia.
+- Razão social.
+- CNPJ.
+- Inscrição estadual, quando aplicável.
+- Telefone.
+- WhatsApp.
+- E-mail institucional.
+- Endereço completo.
+- CEP.
+- Cidade.
+- Estado.
+- Nome do diretor.
+- Nome do responsável administrativo.
+- Logotipo.
+- Cor institucional.
+- Tipo de instituição.
+- Etapas de ensino.
+- Quantidade de alunos.
+- Data de cadastro.
+- Observações administrativas.
+
+Permitir:
+
+- Criar escola.
+- Editar cadastro.
+- Visualizar informações.
+- Suspender.
+- Reativar.
+- Arquivar.
+- Excluir conforme política de retenção.
+- Consultar histórico.
+- Acessar o ambiente da escola com auditoria.
+- Gerar relatório individual.
+
+## 3.3 Gerenciamento de escolas
+
+Cada escola terá:
+
+- Identificador exclusivo.
+- Ambiente individual.
+- Administrador principal.
+- Usuários.
+- Alunos.
+- Professores.
+- Turmas.
+- Documentos.
+- Configurações.
+- Assinatura.
+- Histórico de atividades.
+
+Criar uma página de detalhes para cada instituição.
+
+## 3.4 Controle de assinaturas
+
+Criar um módulo completo de assinaturas.
+
+Configuração comercial obrigatória:
+
+VALOR ÚNICO: R$ 359,99 POR MÊS.
+
+TESTE GRATUITO: 7 DIAS.
+
+Não criar planos diferentes.
+
+Não criar versões Start, Professional, Business ou Enterprise.
+
+Todas as escolas terão acesso ao mesmo produto e às mesmas funcionalidades.
+
+O preço é único para cada escola contratante.
+
+Não cobrar por aluno, professor, turma ou módulo.
+
+## 3.5 Funcionamento do teste gratuito
+
+Quando uma nova escola for cadastrada:
+
+1. Criar o ambiente da instituição.
+2. Registrar o início do teste.
+3. Liberar todas as funcionalidades.
+4. Iniciar contagem de sete dias.
+5. Mostrar o prazo restante no painel.
+6. Enviar notificações de encerramento.
+7. No encerramento, solicitar contratação.
+
+Criar estados:
+
+- TESTE ATIVO.
+- TESTE PRÓXIMO DO FIM.
+- TESTE ENCERRADO.
+- AGUARDANDO PAGAMENTO.
+- ASSINATURA ATIVA.
+- PAGAMENTO ATRASADO.
+- SUSPENSA.
+- CANCELADA.
+
+Quando o teste terminar sem contratação, restringir o acesso operacional da escola, mantendo disponível a tela de contratação e os meios necessários para suporte e exportação dos dados conforme a política de retenção.
+
+Nunca apagar automaticamente os dados da escola por causa do encerramento do teste.
+
+## 3.6 Controle financeiro da PEAR
+
+Criar:
+
+- Histórico de cobranças.
+- Histórico de pagamentos.
+- Valores recebidos.
+- Pagamentos pendentes.
+- Mensalidades vencidas.
+- Comprovantes.
+- Data de vencimento.
+- Data de confirmação.
+- Responsável pela confirmação.
+- Observações.
+- Relatórios financeiros.
+
+Permitir registrar pagamentos manualmente.
+
+Status:
+
+- Pendente.
+- Aguardando comprovante.
+- Em análise.
+- Confirmado.
+- Recusado.
+- Vencido.
+- Estornado.
+
+O administrador deverá poder confirmar um pagamento e ativar a assinatura.
+
+Registrar todas as alterações no histórico.
+
+---
+
+# 4. CONTRATAÇÃO PELO WHATSAPP
+
+O pagamento da assinatura será negociado diretamente pelo WhatsApp da PEAR BRASIL.
+
+WhatsApp oficial:
+
++55 86 99550-6463
+
+Link:
+
+https://wa.me/5586995506463
+
+Não implementar checkout automático como requisito.
+
+Não inventar chaves bancárias, credenciais, tokens ou integrações de pagamento.
+
+## Funcionamento
+
+Na tela de assinatura, mostrar:
+
+PEAR EDUCATION
+
+R$ 359,99 / mês
+
+Todas as funcionalidades incluídas.
+
+Teste gratuito de sete dias.
+
+Botão:
+
+ASSINAR PEAR EDUCATION
+
+Ao clicar, abrir o WhatsApp com mensagem preenchida.
+
+Mensagem:
+
+"Olá! Tenho interesse em contratar o PEAR EDUCATION.
+
+Nome da escola: [NOME DA ESCOLA]
+
+CNPJ: [CNPJ]
+
+Responsável: [NOME DO RESPONSÁVEL]
+
+Plano: PEAR EDUCATION COMPLETO
+
+Valor: R$ 359,99 mensais.
+
+Gostaria de receber as informações para contratação."
+
+O sistema deverá preencher automaticamente os dados conhecidos da instituição.
+
+Após o contato, a escola poderá enviar o comprovante de pagamento.
+
+A PEAR BRASIL analisará e confirmará o pagamento pelo PEAR ADMIN.
+
+Somente depois da confirmação a assinatura será ativada.
+
+Criar um botão para enviar mensagem de renovação.
+
+Criar um botão para solicitar suporte comercial.
+
+---
+
+# 5. PAINEL DA ESCOLA
+
+Cada instituição deverá receber um ambiente administrativo completo.
+
+A escola terá seu próprio painel.
+
+O administrador da instituição poderá configurar:
+
+- Logotipo.
+- Nome.
+- Dados institucionais.
+- Endereço.
+- Telefone.
+- E-mail.
+- Cores.
+- Ano letivo.
+- Períodos.
+- Calendário.
+- Etapas de ensino.
+- Cursos.
+- Turmas.
+- Disciplinas.
+- Usuários.
+- Permissões.
+
+## Dashboard escolar
+
+Exibir:
+
+- Total de alunos.
+- Total de professores.
+- Total de funcionários.
+- Turmas ativas.
+- Matrículas realizadas.
+- Matrículas pendentes.
+- Frequência média.
+- Notas.
+- Mensalidades recebidas.
+- Mensalidades pendentes.
+- Próximas avaliações.
+- Próximos eventos.
+- Comunicados recentes.
+
+Criar gráficos e indicadores.
+
+---
+
+# 6. SECRETARIA E MATRÍCULAS
+
+Desenvolver um sistema completo de secretaria acadêmica.
+
+## Cadastro de alunos
+
+Campos:
+
+- Nome completo.
+- Nome social, quando aplicável.
+- Data de nascimento.
+- CPF, quando aplicável.
+- RG, quando aplicável.
+- Endereço.
+- Telefone.
+- E-mail.
+- Fotografia.
+- Documentos.
+- Responsáveis.
+- Informações de matrícula.
+- Histórico escolar.
+- Necessidades de atendimento educacional.
+- Informações de saúde estritamente necessárias à atividade escolar.
+
+Os dados de saúde deverão ter acesso restrito.
+
+## Responsáveis
+
+Cadastrar:
+
+- Nome.
+- CPF.
+- Telefone.
+- WhatsApp.
+- E-mail.
+- Endereço.
+- Parentesco.
+- Responsável financeiro.
+- Responsável legal.
+- Contatos de emergência.
+
+Permitir mais de um responsável por aluno.
+
+## Matrícula
+
+Criar:
+
+- Matrícula presencial.
+- Pré-matrícula online.
+- Matrícula digital.
+- Rematrícula.
+- Transferência.
+- Cancelamento.
+- Renovação.
+- Histórico de matrículas.
+
+Criar numeração automática de matrículas.
+
+## Documentos de matrícula
+
+- Ficha de matrícula.
+- Contrato.
+- Termo de responsabilidade.
+- Autorização de imagem.
+- Autorização de saída.
+- Ficha médica.
+- Comprovante de matrícula.
+
+Criar assinaturas eletrônicas por meio de integração futura ou provedor configurado.
+
+---
+
+# 7. GERADOR SUPREMO DE DOCUMENTOS COM PAPEL TIMBRADO
+
+Esta funcionalidade deverá receber atenção especial.
+
+Criar um gerador profissional de documentos escolares.
+
+O sistema deverá gerar automaticamente papel timbrado personalizado para cada escola.
+
+## Identidade automática
+
+Quando a escola cadastrar seu logotipo e suas informações, o sistema deverá construir seu modelo institucional.
+
+Utilizar:
+
+- Logotipo.
+- Nome da instituição.
+- Razão social.
+- CNPJ.
+- Endereço.
+- Telefone.
+- E-mail.
+- Site.
+- Cores institucionais.
+
+O papel timbrado deverá ser aplicado automaticamente aos documentos.
+
+Não utilizar o logotipo da PEAR BRASIL nos documentos das escolas, exceto quando expressamente solicitado.
+
+Cada escola terá sua própria identidade.
+
+## Editor de papel timbrado
+
+Permitir:
+
+- Logo no cabeçalho.
+- Nome da escola.
+- Informações institucionais.
+- Linha decorativa.
+- Rodapé personalizado.
+- Assinatura do diretor.
+- Carimbo.
+- Marca-d'água opcional.
+- Numeração de páginas.
+- Data automática.
+- Localidade.
+- Campos dinâmicos.
+
+Criar pré-visualização em tempo real.
+
+## Documentos disponíveis
+
+### Secretaria
+
+1. Declaração de matrícula.
+2. Declaração de frequência.
+3. Declaração de escolaridade.
+4. Declaração de transferência.
+5. Histórico escolar.
+6. Ficha individual.
+7. Ata escolar.
+8. Certificado.
+9. Declaração de conclusão.
+10. Comprovante de matrícula.
+11. Termo de responsabilidade.
+12. Ficha cadastral.
+13. Autorização de saída.
+14. Declaração de quitação.
+
+### Pedagógico
+
+15. Boletim.
+16. Relatório individual.
+17. Parecer descritivo.
+18. Relatório de aprendizagem.
+19. Plano de aula.
+20. Ata de conselho de classe.
+21. Registro de ocorrência pedagógica.
+
+### Financeiro
+
+22. Recibo de pagamento.
+23. Declaração de quitação.
+24. Extrato financeiro.
+25. Demonstrativo de mensalidades.
+26. Termo de negociação.
+
+### Administrativo
+
+27. Ofício.
+28. Memorando.
+29. Circular.
+30. Comunicado.
+31. Convocação.
+32. Ata de reunião.
+33. Relatório administrativo.
+
+## Funcionamento
+
+O usuário seleciona o documento.
+
+O sistema solicita os dados necessários.
+
+Os dados poderão ser preenchidos automaticamente a partir do cadastro.
+
+O sistema gera o documento.
+
+Exibir pré-visualização.
+
+Permitir:
+
+- Baixar PDF.
+- Imprimir.
+- Salvar no histórico.
+- Editar antes de finalizar.
+- Gerar segunda via.
+- Consultar documentos anteriores.
+
+Criar numeração e registro de emissão.
+
+Documentos oficiais devem seguir os requisitos legais aplicáveis e não devem receber validação ou assinatura oficial fictícia.
+
+---
+
+# 8. GESTÃO ACADÊMICA
+
+Criar um módulo acadêmico completo.
+
+## Turmas
+
+- Criar turma.
+- Editar turma.
+- Encerrar turma.
+- Definir ano letivo.
+- Definir série.
+- Definir turno.
+- Definir sala.
+- Associar professores.
+- Associar disciplinas.
+- Matricular alunos.
+
+## Disciplinas
+
+- Nome.
+- Código.
+- Carga horária.
+- Professor responsável.
+- Série.
+- Etapa de ensino.
+
+## Grade horária
+
+Criar construtor de horários.
+
+Permitir organizar:
+
+- Dias da semana.
+- Horários.
+- Disciplinas.
+- Professores.
+- Salas.
+
+Identificar conflitos de horário.
+
+## Calendário letivo
+
+- Início das aulas.
+- Fim das aulas.
+- Feriados.
+- Recessos.
+- Férias.
+- Avaliações.
+- Eventos.
+- Reuniões.
+- Recuperações.
+
+---
+
+# 9. DIÁRIO DE CLASSE DIGITAL
+
+Criar diário eletrônico para professores.
+
+Cada professor terá acesso apenas às turmas e disciplinas autorizadas.
+
+Funcionalidades:
+
+- Fazer chamada.
+- Registrar presença.
+- Registrar falta.
+- Justificar falta.
+- Registrar conteúdo ministrado.
+- Inserir observações.
+- Lançar notas.
+- Consultar histórico.
+- Visualizar calendário.
+- Registrar atividades.
+
+Criar chamada rápida por turma.
+
+Criar relatório de frequência.
+
+Permitir utilização pelo celular.
+
+---
+
+# 10. AVALIAÇÕES E BOLETINS
+
+Criar módulo de avaliação.
+
+Permitir:
+
+- Provas.
+- Trabalhos.
+- Atividades.
+- Recuperações.
+- Avaliações bimestrais.
+- Avaliações semestrais.
+- Avaliações finais.
+
+Configuração de critérios:
+
+- Média numérica.
+- Conceito.
+- Parecer descritivo.
+
+Permitir configurar os critérios de aprovação conforme o regimento escolar.
+
+Não fixar uma regra única para todas as escolas.
+
+## Boletins
+
+Gerar automaticamente:
+
+- Notas.
+- Médias.
+- Frequência.
+- Situação.
+- Observações.
+- Resultado final.
+
+Permitir impressão e PDF com papel timbrado.
+
+---
+
+# 11. GESTÃO PEDAGÓGICA
+
+Criar:
+
+- Planejamento pedagógico.
+- Planos de aula.
+- Registro de conteúdos.
+- Acompanhamento individual.
+- Relatórios de aprendizagem.
+- Reuniões pedagógicas.
+- Conselho de classe.
+- Plano de recuperação.
+- Acompanhamento de desempenho.
+- Registros de intervenções pedagógicas.
+
+Preparar o sistema para organização curricular alinhada à BNCC.
+
+Permitir personalização por etapa e rede de ensino.
+
+---
+
+# 12. FINANCEIRO ESCOLAR
+
+Atenção: este financeiro é da escola, independente da assinatura da PEAR BRASIL.
+
+Criar:
+
+- Cadastro de responsáveis financeiros.
+- Mensalidades.
+- Matrículas.
+- Taxas.
+- Descontos.
+- Bolsas.
+- Multas.
+- Juros.
+- Negociações.
+- Contas a pagar.
+- Contas a receber.
+- Fluxo de caixa.
+- Relatórios.
+- Recibos.
+
+## Mensalidades
+
+Permitir configurar:
+
+- Valor.
+- Vencimento.
+- Desconto.
+- Bolsa.
+- Multa.
+- Juros.
+- Parcelamento.
+- Competência.
+
+Criar geração de mensalidades recorrentes.
+
+## Cobranças
+
+Criar estrutura preparada para integrações com:
+
+- PIX.
+- Boleto.
+- Cartão.
+- Gateway de pagamento.
+
+As integrações devem ser implementadas somente quando houver credenciais válidas.
+
+Não simular pagamentos reais.
+
+## Relatórios
+
+- Inadimplência.
+- Receita.
+- Despesas.
+- Fluxo de caixa.
+- Bolsas.
+- Descontos.
+- Mensalidades vencidas.
+- Previsão financeira.
+
+---
+
+# 13. PORTAL DO ALUNO
+
+Criar ambiente individual do estudante.
+
+O aluno poderá consultar:
+
+- Perfil.
+- Turmas.
+- Disciplinas.
+- Boletins.
+- Notas.
+- Frequência.
+- Calendário.
+- Tarefas.
+- Materiais.
+- Comunicados.
+- Histórico escolar.
+- Eventos.
+
+Criar interface responsiva.
+
+Não permitir que alunos visualizem informações de outros estudantes.
+
+---
+
+# 14. PORTAL DOS RESPONSÁVEIS
+
+Criar ambiente exclusivo dos responsáveis.
+
+Permitir:
+
+- Consultar filhos vinculados.
+- Ver notas.
+- Consultar frequência.
+- Consultar boletins.
+- Visualizar tarefas.
+- Consultar mensalidades.
+- Visualizar recibos.
+- Acompanhar comunicados.
+- Enviar solicitações.
+- Consultar calendário.
+- Autorizar atividades escolares.
+
+Permitir mais de um aluno por responsável.
+
+Criar notificações.
+
+---
+
+# 15. COMUNICAÇÃO ESCOLAR
+
+Criar sistema de comunicação interna.
+
+Funcionalidades:
+
+- Comunicados.
+- Avisos.
+- Mensagens.
+- Notificações.
+- Agenda.
+- Autorizações.
+- Convocações.
+- Eventos.
+- Ocorrências.
+
+Permitir segmentação:
+
+- Toda a escola.
+- Uma turma.
+- Um aluno.
+- Professores.
+- Responsáveis.
+- Funcionários.
+
+Criar registro de leitura dos comunicados.
+
+Preparar integração com e-mail e WhatsApp.
+
+---
+
+# 16. CRM E CAPTAÇÃO DE ALUNOS
+
+Criar módulo comercial para escolas.
+
+Funil:
+
+1. Novo interessado.
+2. Primeiro contato.
+3. Visita agendada.
+4. Visita realizada.
+5. Matrícula em negociação.
+6. Matrícula concluída.
+7. Perdido.
+
+Campos:
+
+- Nome.
+- Responsável.
+- Telefone.
+- E-mail.
+- Etapa pretendida.
+- Origem.
+- Observações.
+- Próxima atividade.
+
+Criar indicadores de conversão.
+
+---
+
+# 17. BIBLIOTECA
+
+Criar sistema de biblioteca.
+
+- Cadastro de livros.
+- ISBN.
+- Autor.
+- Editora.
+- Categoria.
+- Quantidade.
+- Disponibilidade.
+- Empréstimos.
+- Reservas.
+- Devoluções.
+- Histórico.
+- Multas configuráveis.
+
+Criar busca de livros.
+
+Criar relatórios de utilização.
+
+---
+
+# 18. CANTINA ESCOLAR
+
+Criar módulo independente de cantina.
+
+- Cadastro de produtos.
+- Categorias.
+- Estoque.
+- Preços.
+- Fornecedores.
+- Vendas.
+- PDV.
+- Histórico.
+- Relatórios.
+- Controle de caixa.
+
+## Carteira digital
+
+Preparar carteira pré-paga vinculada ao aluno.
+
+Permitir:
+
+- Adicionar saldo mediante pagamento confirmado.
+- Consultar saldo.
+- Consultar movimentações.
+- Registrar compras.
+- Bloquear carteira.
+- Estabelecer limites autorizados.
+
+Não permitir movimentações fictícias.
+
+---
+
+# 19. CONTROLE DE ACESSO E PORTARIA
+
+Criar módulo de controle de entrada e saída.
+
+- Cadastro de visitantes.
+- Registro de entrada.
+- Registro de saída.
+- Pessoas autorizadas.
+- Autorização de retirada.
+- Histórico de acessos.
+- Ocorrências.
+- Notificações aos responsáveis.
+
+Preparar integrações futuras com catracas e equipamentos físicos.
+
+Biometria e reconhecimento facial somente mediante implementação específica, análise de necessidade e proteção reforçada dos dados.
+
+---
+
+# 20. RELATÓRIOS E BUSINESS INTELLIGENCE
+
+Criar área de indicadores.
+
+Relatórios:
+
+- Matrículas.
+- Rematrículas.
+- Evasão.
+- Frequência.
+- Desempenho.
+- Aprovação.
+- Reprovação.
+- Inadimplência.
+- Receita.
+- Despesas.
+- Ocupação de vagas.
+- Captação.
+- Professores.
+- Turmas.
+
+Criar filtros por:
+
+- Período.
+- Turma.
+- Série.
+- Aluno.
+- Professor.
+- Disciplina.
+
+Permitir exportar relatórios em PDF e Excel.
+
+---
+
+# 21. USUÁRIOS E PERMISSÕES
+
+Criar sistema robusto de controle de acesso.
+
+Perfis iniciais:
+
+- Superadministrador PEAR.
+- Administrador da escola.
+- Diretor.
+- Vice-diretor.
+- Coordenador.
+- Secretário.
+- Professor.
+- Financeiro.
+- Bibliotecário.
+- Funcionário.
+- Porteiro.
+- Aluno.
+- Responsável.
+
+Cada perfil deverá ter permissões específicas.
+
+Criar também permissões personalizadas.
+
+Exemplos:
+
+Um professor não poderá visualizar o financeiro da escola.
+
+Um responsável não poderá alterar notas.
+
+Um aluno não poderá consultar o cadastro de outro estudante.
+
+Um funcionário da escola não poderá acessar o PEAR ADMIN.
+
+O administrador da PEAR BRASIL poderá gerenciar instituições, sem expor desnecessariamente dados pessoais de estudantes.
+
+---
+
+# 22. SEGURANÇA E LGPD
+
+A plataforma deverá ser projetada com segurança desde o início.
+
+Implementar:
+
+- Autenticação segura.
+- Senhas protegidas por hash.
+- Recuperação de senha.
+- Controle de sessão.
+- Autorização no backend.
+- Isolamento entre escolas.
+- Registro de auditoria.
+- Proteção contra acesso indevido.
+- Validação dos dados.
+- Controle de arquivos.
+- Backups.
+- Criptografia em trânsito.
+- Proteção de dados armazenados.
+- Políticas de retenção.
+- Exportação de dados.
+- Solicitações de correção.
+- Gestão de consentimentos quando aplicável.
+- Registro de operações administrativas.
+
+Aplicar a LGPD, especialmente em relação a crianças e adolescentes.
+
+Considerar o melhor interesse da criança e do adolescente.
+
+Informações médicas, documentos pessoais e dados sensíveis deverão possuir acesso restrito.
+
+Não expor documentos por links públicos permanentes.
+
+Criar trilha de auditoria para operações importantes.
+
+---
+
+# 23. PEAR ESCHOOL — PRIMEIRA ESCOLA
+
+Cadastrar automaticamente a primeira instituição.
+
+Nome: Pear Eschool.
+
+Identificador: PEAR-ESCHOOL-001.
+
+Categoria: Instituição de ensino.
+
+Status: Ambiente inicial.
+
+Criar:
+
+- Cadastro institucional.
+- Painel administrativo.
+- Configurações.
+- Secretaria.
+- Gestão acadêmica.
+- Professores.
+- Alunos.
+- Responsáveis.
+- Financeiro.
+- Documentos.
+- Comunicação.
+- Relatórios.
+
+A Pear Eschool deverá ser uma instituição independente dentro do sistema.
+
+Não misturar seus dados com os da administração central da PEAR BRASIL.
+
+Deixar a identidade visual da escola personalizável.
+
+O administrador deverá poder alterar as informações institucionais e enviar o logotipo.
+
+Não inventar CNPJ, endereço, telefone ou documentos reais para a Pear Eschool.
+
+Utilizar dados demonstrativos claramente identificados quando necessários para testes.
+
+---
+
+# 24. NOTIFICAÇÕES
+
+Criar central de notificações.
+
+No PEAR ADMIN:
+
+- Nova escola cadastrada.
+- Novo teste gratuito.
+- Teste próximo do vencimento.
+- Teste encerrado.
+- Solicitação comercial.
+- Pagamento informado.
+- Pagamento confirmado.
+- Assinatura vencida.
+- Solicitação de suporte.
+
+Na escola:
+
+- Nova matrícula.
+- Nova mensagem.
+- Falta registrada.
+- Nota publicada.
+- Mensalidade vencida.
+- Documento disponível.
+- Comunicado publicado.
+- Evento próximo.
+
+Criar notificações internas e preparar integração com e-mail e WhatsApp.
+
+---
+
+# 25. SUPORTE
+
+Criar módulo de atendimento.
+
+Permitir:
+
+- Abrir chamado.
+- Escolher categoria.
+- Descrever problema.
+- Anexar imagem.
+- Acompanhar atendimento.
+- Responder chamado.
+- Encerrar chamado.
+
+Categorias:
+
+- Financeiro.
+- Secretaria.
+- Acadêmico.
+- Técnico.
+- Acesso.
+- Documentos.
+- Outros.
+
+A PEAR BRASIL poderá responder aos chamados pelo PEAR ADMIN.
+
+---
+
+# 26. CONFIGURAÇÕES GERAIS
+
+Criar painel de configurações para:
+
+- Dados da PEAR BRASIL.
+- Logotipo.
+- Identidade visual.
+- Dados comerciais.
+- WhatsApp.
+- Valor da assinatura.
+- Duração do teste.
+- Mensagens automáticas.
+- Política de suspensão.
+- Política de cancelamento.
+- Configurações de documentos.
+- Configurações de notificações.
+- Configurações de segurança.
+
+O preço padrão será R$ 359,99 mensais.
+
+O teste gratuito será de sete dias.
+
+O número comercial será:
+
++55 86 99550-6463.
+
+Permitir que o superadministrador altere configurações comerciais sem editar o código.
+
+Alterações de preço devem ser registradas e aplicadas conforme regras de contratação e comunicação às escolas.
+
+---
+
+# 27. BANCO DE DADOS
+
+Utilizar PostgreSQL.
+
+Criar estrutura relacional organizada.
+
+Tabelas e entidades principais:
+
+- tenants
+- schools
+- school_settings
+- users
+- roles
+- permissions
+- user_roles
+- students
+- guardians
+- student_guardians
+- teachers
+- employees
+- enrollments
+- academic_years
+- grades
+- classes
+- subjects
+- class_subjects
+- schedules
+- attendance
+- attendance_records
+- assessments
+- grades_records
+- report_cards
+- school_events
+- announcements
+- notifications
+- invoices
+- payments
+- subscriptions
+- subscription_events
+- trial_periods
+- documents
+- document_templates
+- document_sequences
+- library_books
+- library_loans
+- canteen_products
+- canteen_sales
+- wallets
+- wallet_transactions
+- visitors
+- access_records
+- leads
+- support_tickets
+- audit_logs
+- system_settings
+
+Todas as entidades pertencentes a uma escola deverão possuir vínculo seguro com o identificador da instituição.
+
+Implementar integridade referencial.
+
+Criar índices para consultas frequentes.
+
+Utilizar migrations.
+
+Criar seeds controlados para a escola inicial.
+
+Não utilizar apenas armazenamento local do navegador como banco de dados.
+
+---
+
+# 28. TECNOLOGIAS
+
+Utilizar arquitetura moderna.
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Componentes reutilizáveis.
+- Biblioteca de ícones moderna.
+
+Backend:
+- Node.js.
+- API segura.
+- Validação de dados.
+- Serviços organizados.
+- Tratamento de erros.
+
+Banco:
+- PostgreSQL.
+
+Autenticação:
+- Sistema seguro de login.
+- Sessões protegidas.
+- Recuperação de senha.
+- Controle de permissões.
+
+Armazenamento:
+- Serviço de arquivos privado.
+- Organização por escola.
+- Documentos PDF.
+- Logotipos.
+- Anexos.
+
+Relatórios:
+- Geração de PDF.
+- Exportação Excel.
+- Gráficos.
+
+Toda tecnologia deverá ser implementada com configurações reais e documentadas.
+
+Não inventar credenciais.
+
+Não inserir tokens secretos no frontend.
+
+---
+
+# 29. EXPERIÊNCIA DO USUÁRIO
+
+Criar:
+
+- Tela de login.
+- Recuperação de senha.
+- Dashboard.
+- Menu lateral.
+- Barra de pesquisa.
+- Central de notificações.
+- Perfil do usuário.
+- Configurações.
+- Navegação responsiva.
+
+Criar telas de carregamento.
+
+Criar estados vazios.
+
+Criar mensagens de sucesso e erro.
+
+Criar confirmações para ações importantes.
+
+Criar filtros e pesquisas em todas as tabelas relevantes.
+
+Criar paginação.
+
+Criar atalhos de navegação.
+
+Todos os botões devem funcionar.
+
+Nenhum botão deve ser meramente decorativo.
+
+---
+
+# 30. LANDING PAGE COMERCIAL
+
+Criar uma página pública de apresentação do PEAR EDUCATION.
+
+A página deverá apresentar:
+
+- Logo PEAR EDUCATION.
+- Apresentação da plataforma.
+- Benefícios.
+- Funcionalidades.
+- Recursos acadêmicos.
+- Recursos administrativos.
+- Gerador de documentos.
+- Gestão financeira.
+- Portal do aluno.
+- Portal dos responsáveis.
+- Segurança.
+- Perguntas frequentes.
+- Contato.
+
+## Preço
+
+Apresentar:
+
+PEAR EDUCATION COMPLETO.
+
+R$ 359,99 por mês.
+
+Todas as funcionalidades incluídas.
+
+7 dias de teste gratuito.
+
+Sem planos adicionais.
+
+Botões:
+
+- COMEÇAR TESTE GRÁTIS.
+- CONTRATAR AGORA.
+- FALAR COM A PEAR BRASIL.
+
+O botão de contratação deverá direcionar para:
+
+https://wa.me/5586995506463
+
+O botão de teste deverá criar o cadastro da instituição e iniciar o período experimental de sete dias.
+
+Não exigir cartão de crédito para iniciar o teste, salvo decisão comercial futura.
+
+---
+
+# 31. REGRAS COMERCIAIS OBRIGATÓRIAS
+
+Não alterar os seguintes parâmetros:
+
+PRODUTO: PEAR EDUCATION.
+
+PROPRIETÁRIA: PEAR BRASIL.
+
+VALOR ÚNICO: R$ 359,99 POR MÊS.
+
+TESTE GRATUITO: 7 DIAS.
+
+QUANTIDADE DE PLANOS: 1.
+
+FUNCIONALIDADES: TODAS INCLUÍDAS.
+
+CONTRATAÇÃO: WHATSAPP.
+
+WHATSAPP: +55 86 99550-6463.
+
+CONFIRMAÇÃO DE PAGAMENTO: MANUAL PELO PEAR ADMIN.
+
+PRIMEIRA ESCOLA: PEAR ESCHOOL.
+
+Não criar planos adicionais.
+
+Não criar preços por aluno.
+
+Não criar cobranças adicionais por módulo.
+
+Não liberar uma assinatura paga sem confirmação de pagamento.
+
+Não apagar os dados de uma escola simplesmente porque o teste terminou.
+
+---
+
+# 32. IMPLEMENTAÇÃO REAL
+
+Não entregar apenas imagens ou telas fictícias.
+
+Implementar de verdade:
+
+1. Banco de dados.
+2. Autenticação.
+3. Controle de permissões.
+4. Multi-tenancy.
+5. Cadastro de escolas.
+6. PEAR ADMIN.
+7. Controle de assinatura.
+8. Teste de sete dias.
+9. Contratação via WhatsApp.
+10. Confirmação manual de pagamentos.
+11. Painel escolar.
+12. Secretaria.
+13. Alunos.
+14. Responsáveis.
+15. Professores.
+16. Turmas.
+17. Diário digital.
+18. Avaliações.
+19. Boletins.
+20. Financeiro escolar.
+21. Documentos.
+22. Papel timbrado.
+23. Comunicação.
+24. Biblioteca.
+25. Cantina.
+26. Portaria.
+27. Relatórios.
+28. Suporte.
+29. Pear Eschool.
+
+## Regras de desenvolvimento
+
+- Não utilizar dados falsos como dados reais.
+- Não deixar funcionalidades essenciais sem implementação.
+- Não criar botões sem ação.
+- Não apresentar integração fictícia.
+- Não simular pagamento confirmado.
+- Não expor credenciais.
+- Não misturar os dados das escolas.
+- Não permitir acesso administrativo sem autorização.
+- Não apagar funcionalidades existentes ao expandir o sistema.
+- Não substituir módulos funcionais por telas estáticas.
+- Manter o código organizado e documentado.
+
+---
+
+# 33. FASES DE CONSTRUÇÃO
+
+Desenvolver por etapas, mantendo a arquitetura preparada para todos os módulos.
+
+FASE 1 — FUNDAÇÃO
+- Arquitetura.
+- Banco de dados.
+- Autenticação.
+- Multi-tenancy.
+- Identidade visual.
+- PEAR ADMIN.
+- Cadastro de escolas.
+- Pear Eschool.
+
+FASE 2 — COMERCIAL
+- Assinaturas.
+- Teste gratuito.
+- Controle financeiro PEAR.
+- WhatsApp.
+- Confirmação manual.
+- Bloqueios e reativações.
+
+FASE 3 — SECRETARIA
+- Alunos.
+- Responsáveis.
+- Matrículas.
+- Professores.
+- Funcionários.
+- Documentos cadastrais.
+
+FASE 4 — ACADÊMICO
+- Turmas.
+- Disciplinas.
+- Grade horária.
+- Diário.
+- Notas.
+- Frequência.
+- Boletins.
+
+FASE 5 — DOCUMENTOS
+- Gerador.
+- Papel timbrado.
+- Modelos.
+- PDFs.
+- Histórico.
+- Declarações.
+- Certificados.
+- Atas.
+
+FASE 6 — FINANCEIRO ESCOLAR
+- Mensalidades.
+- Cobranças.
+- Recibos.
+- Despesas.
+- Relatórios.
+
+FASE 7 — PORTAIS
+- Alunos.
+- Responsáveis.
+- Comunicação.
+- Notificações.
+
+FASE 8 — EXPANSÃO
+- CRM.
+- Biblioteca.
+- Cantina.
+- Portaria.
+- BI.
+- Suporte.
+
+FASE 9 — FINALIZAÇÃO
+- Segurança.
+- Testes.
+- Correções.
+- Otimização.
+- Documentação.
+- Preparação para produção.
+
+---
+
+# 34. TESTES E VALIDAÇÃO
+
+Antes de considerar o sistema concluído, executar testes de:
+
+- Cadastro.
+- Login.
+- Recuperação de senha.
+- Isolamento entre escolas.
+- Permissões.
+- Matrículas.
+- Lançamento de notas.
+- Frequência.
+- Geração de documentos.
+- Emissão de PDF.
+- Teste gratuito.
+- Encerramento do teste.
+- Contratação.
+- Confirmação manual.
+- Ativação.
+- Suspensão.
+- Reativação.
+- Responsividade.
+- Segurança.
+
+Testar também usuários de escolas diferentes para garantir que não existe vazamento de dados.
+
+---
+
+# 35. RESULTADO FINAL ESPERADO
+
+Entregar uma plataforma comercial de gestão educacional chamada PEAR EDUCATION.
+
+A plataforma deverá permitir que a PEAR BRASIL cadastre instituições, ofereça testes gratuitos, comercialize assinaturas e administre escolas por um painel central.
+
+Cada escola deverá receber um sistema completo de gestão educacional, com identidade visual própria, documentos timbrados, secretaria, financeiro, professores, alunos, responsáveis e demais recursos.
+
+A Pear Eschool deverá estar cadastrada como primeira instituição.
+
+A plataforma deverá estar preparada para receber novas escolas sem precisar criar um sistema separado para cada uma.
+
+O PEAR EDUCATION deverá ser um produto independente, comercializável e pertencente à PEAR BRASIL.
+
+**ORIENTAÇÃO FINAL À IA DE DESENVOLVIMENTO:**
+
+Comece a implementação imediatamente.
+
+Primeiro, analise a estrutura atual do projeto e defina a arquitetura técnica. Depois, implemente a fundação funcional, o banco de dados, a autenticação, o PEAR ADMIN e o cadastro da Pear Eschool.
+
+Não encerre o trabalho após criar o dashboard.
+
+Continue desenvolvendo os módulos em sequência, preservando o que já estiver funcionando.
+
+Quando alguma credencial externa for necessária, crie a variável de ambiente correspondente e explique exatamente onde configurá-la.
+
+Entregue código funcional, organizado, seguro e preparado para produção.
+
+O objetivo não é criar uma demonstração de software escolar.
+
+**O objetivo é construir o PEAR EDUCATION, o sistema completo de gestão educacional da PEAR BRASIL.**
